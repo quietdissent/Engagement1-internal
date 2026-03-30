@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement 01 — Delivery Playbook · Quiet Dissent</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F4EF;
+  --dark: #111111;
+  --green: #5F8575;
+  --green-light: rgba(95,133,117,0.12);
+  --green-mid: rgba(95,133,117,0.25);
+  --ivory: #FFFFF0;
+  --warm-gray: #D8D5CC;
+  --text-primary: #1A1A1A;
+  --text-sec: #555550;
+  --text-muted: #888880;
+  --border: rgba(0,0,0,0.08);
+  --sidebar-w: 280px;
+  --red-soft: #C45C5C;
+  --amber: #B5853A;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--dark);
+  min-height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sidebar-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.sidebar-logo em { color: var(--green); font-style: italic; }
+.sidebar-doc-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+.sidebar-badge {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  background: rgba(95,133,117,0.2);
+  color: var(--green);
+  border: 1px solid rgba(95,133,117,0.3);
+  padding: 3px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sidebar-section-label {
+  padding: 16px 24px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.nav-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 24px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.nav-link:hover {
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.04);
+}
+.nav-link.active {
+  color: #fff;
+  border-left-color: var(--green);
+  background: rgba(95,133,117,0.1);
+}
+.nav-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  opacity: 0.7;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font-family: 'Fraunces', serif;
+  font-size: 10px;
+  font-style: italic;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.6;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: var(--dark);
+  color: var(--ivory);
+  padding: 64px 72px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(95,133,117,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ph-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ph-kicker::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--green);
+  display: inline-block;
+}
+.page-header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.page-header h1 em {
+  font-style: italic;
+  color: var(--green);
+}
+.ph-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+.ph-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.ph-meta-item label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.ph-meta-item span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── CONTENT BODY ── */
+.content-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 72px;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom: 72px;
+  scroll-margin-top: 32px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+.section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.1;
+}
+.section h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--dark);
+  margin: 32px 0 12px;
+}
+.section h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 24px 0 10px;
+}
+p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text-sec);
+  margin-bottom: 14px;
+}
+p strong { color: var(--text-primary); font-weight: 600; }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.callout-green {
+  background: var(--green-light);
+  border-left: 3px solid var(--green);
+  color: #2a4a3d;
+}
+.callout-dark {
+  background: var(--dark);
+  color: rgba(255,255,255,0.75);
+  border-left: 3px solid var(--green);
+}
+.callout-amber {
+  background: rgba(181,133,58,0.1);
+  border-left: 3px solid var(--amber);
+  color: #5a3c10;
+}
+.callout-red {
+  background: rgba(196,92,92,0.1);
+  border-left: 3px solid var(--red-soft);
+  color: #5a2020;
+}
+.callout strong { font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* ── LISTS ── */
+ul.pl, ol.pl {
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 14px;
+}
+ul.pl li, ol.pl li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-sec);
+  padding: 5px 0 5px 22px;
+  position: relative;
+}
+ul.pl li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 12px;
+}
+ol.pl { counter-reset: li; }
+ol.pl li { counter-increment: li; }
+ol.pl li::before {
+  content: counter(li) '.';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  top: 7px;
+}
+ul.pl li strong, ol.pl li strong { color: var(--text-primary); }
+
+/* Checklist */
+ul.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+ul.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-sec);
+  padding: 4px 0;
+  line-height: 1.6;
+}
+ul.checklist li::before {
+  content: '☐';
+  color: var(--green);
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── TABLES ── */
+.tbl-wrap { overflow-x: auto; margin: 20px 0; }
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.tbl th {
+  background: var(--dark);
+  color: rgba(255,255,255,0.7);
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+}
+table.tbl td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-sec);
+  vertical-align: top;
+  line-height: 1.55;
+}
+table.tbl tr:hover td { background: rgba(95,133,117,0.04); }
+table.tbl td strong { color: var(--text-primary); font-weight: 600; }
+.tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.tag-green { background: var(--green-light); color: var(--green); }
+.tag-amber { background: rgba(181,133,58,0.12); color: var(--amber); }
+.tag-red { background: rgba(196,92,92,0.1); color: var(--red-soft); }
+.tag-dark { background: rgba(0,0,0,0.08); color: var(--text-muted); }
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+  margin: 24px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 12px; bottom: 12px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--green), rgba(95,133,117,0.2));
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -26px; top: 14px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--green);
+}
+.tl-day {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.tl-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.tl-items {
+  font-size: 13.5px;
+  color: var(--text-sec);
+  line-height: 1.65;
+}
+
+/* ── GRID CARDS ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.card-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.card-body {
+  font-size: 12.5px;
+  color: var(--text-sec);
+  line-height: 1.6;
+}
+
+/* ── SCORE MATRIX ── */
+.score-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.score-label { flex: 1; color: var(--text-sec); }
+.score-dots { display: flex; gap: 4px; }
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.dot-fill { background: var(--green); }
+.dot-empty { background: var(--warm-gray); }
+.score-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  width: 28px;
+  text-align: right;
+}
+
+/* ── FORMULA BOX ── */
+.formula {
+  background: var(--dark);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.8;
+}
+.formula .formula-label {
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.formula .result {
+  color: var(--green);
+  font-weight: 500;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* ── WORKFLOW MAP ── */
+.wf-map {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.wf-header {
+  background: var(--dark);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wf-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.wf-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.wf-row:last-child { border-bottom: none; }
+.wf-field {
+  background: rgba(95,133,117,0.05);
+  padding: 10px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+}
+.wf-val {
+  padding: 10px 16px;
+  color: var(--text-sec);
+  line-height: 1.55;
+}
+
+/* ── TIER BLOCKS ── */
+.tier {
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.tier-header {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tier-now .tier-header { background: var(--green); }
+.tier-mid .tier-header { background: var(--amber); }
+.tier-later .tier-header { background: var(--text-muted); }
+.tier-header-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.tier-body {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 16px 20px;
+}
+.tier-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.tier-item:last-child { border-bottom: none; }
+.tier-item-name { flex: 1; font-weight: 500; color: var(--dark); }
+.tier-item-why { flex: 2; color: var(--text-sec); line-height: 1.55; font-size: 13px; }
+
+/* ── SOP BOX ── */
+.sop-box {
+  background: var(--dark);
+  border-radius: 10px;
+  padding: 36px 40px;
+  color: rgba(255,255,255,0.8);
+  margin: 32px 0;
+}
+.sop-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.sop-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sop-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sop-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sop-step:last-child { border-bottom: none; }
+.sop-step-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  width: 24px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.sop-step-content { flex: 1; }
+.sop-step-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 3px;
+}
+.sop-step-when {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 48px 0;
+}
+
+/* ── QUESTION BLOCK ── */
+.q-block {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 12px 0;
+}
+.q-category {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-category::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--green-light);
+}
+.q-list { list-style: none; padding: 0; }
+.q-list li {
+  font-size: 13.5px;
+  color: var(--text-sec);
+  padding: 5px 0 5px 16px;
+  position: relative;
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.q-list li:last-child { border-bottom: none; }
+.q-list li::before {
+  content: 'Q';
+  position: absolute;
+  left: 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--green);
+  opacity: 0.6;
+  top: 7px;
+}
+
+/* ── PRINT ── */
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .page-header { padding: 40px; }
+  .content-body { padding: 40px; }
+}
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .page-header { padding: 40px 28px; }
+  .content-body { padding: 40px 28px; }
+  .page-header h1 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">Quiet <em>Dissent</em></div>
+    <div class="sidebar-doc-title">Engagement 01<br>Delivery Playbook<br>Internal · Confidential</div>
+    <div class="sidebar-badge">Internal SOP</div>
+  </div>
+
+  <div class="sidebar-section-label">Foundation</div>
+  <a class="nav-link" href="#s1"><span class="nav-num">01</span>Engagement Overview</a>
+  <a class="nav-link" href="#s2"><span class="nav-num">02</span>Delivery Timeline</a>
+  <a class="nav-link" href="#s3"><span class="nav-num">03</span>Execution SOP</a>
+
+  <div class="sidebar-section-label">Discovery</div>
+  <a class="nav-link" href="#s4"><span class="nav-num">04</span>Intake & Discovery</a>
+  <a class="nav-link" href="#s5"><span class="nav-num">05</span>On-Site Visit</a>
+
+  <div class="sidebar-section-label">Analysis</div>
+  <a class="nav-link" href="#s6"><span class="nav-num">06</span>Revenue Leak Audit</a>
+  <a class="nav-link" href="#s7"><span class="nav-num">07</span>Workflow Discovery</a>
+  <a class="nav-link" href="#s8"><span class="nav-num">08</span>AI Opportunity Assessment</a>
+
+  <div class="sidebar-section-label">Output</div>
+  <a class="nav-link" href="#s9"><span class="nav-num">09</span>Tool Recommendation Logic</a>
+  <a class="nav-link" href="#s10"><span class="nav-num">10</span>Prioritized Roadmap</a>
+  <a class="nav-link" href="#s11"><span class="nav-num">11</span>Recovery Projection</a>
+  <a class="nav-link" href="#s12"><span class="nav-num">12</span>Final Report Structure</a>
+
+  <div class="sidebar-section-label">Standards</div>
+  <a class="nav-link" href="#s13"><span class="nav-num">13</span>Service Positioning</a>
+  <a class="nav-link" href="#s14"><span class="nav-num">14</span>Risks & Failure Modes</a>
+  <a class="nav-link" href="#s15"><span class="nav-num">15</span>Delivery Standards</a>
+
+  <div class="sidebar-section-label">Quick Reference</div>
+  <a class="nav-link" href="#s16"><span class="nav-num">—</span>One-Page SOP</a>
+  <a class="nav-link" href="#s17"><span class="nav-num">—</span>Pre-Send Checklist</a>
+  <a class="nav-link" href="#s18"><span class="nav-num">—</span>Client-Facing Process</a>
+
+  <div class="sidebar-footer">"Non-consensus decisions.<br>Measurable outcomes."</div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+<!-- ── PAGE HEADER ── -->
+<div class="page-header">
+  <div class="ph-kicker">Engagement 01 · Internal Delivery Playbook</div>
+  <h1>AI Readiness<br><em>Assessment</em></h1>
+  <p class="ph-sub">A complete step-by-step operating procedure for running the $500 diagnostic engagement from first contact to final handoff — consistently, credibly, and on time.</p>
+  <div class="ph-meta">
+    <div class="ph-meta-item"><label>Document Type</label><span>Internal SOP</span></div>
+    <div class="ph-meta-item"><label>Engagement</label><span>01 · AI Readiness Assessment</span></div>
+    <div class="ph-meta-item"><label>Price Point</label><span>$500 · Paid Upfront</span></div>
+    <div class="ph-meta-item"><label>Delivery Window</label><span>5 Business Days</span></div>
+  </div>
+</div>
+
+<!-- ── CONTENT ── -->
+<div class="content-body">
+
+<!-- ═══════════════════════════════════ SECTION 1 ═══ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Engagement Overview</h2>
+  </div>
+
+  <h3>The Real Purpose</h3>
+  <p>The AI Readiness Assessment is not a technology audit. It is an <strong>operational diagnosis</strong>. The goal is to look at a small business the way a sharp operations consultant would on day one — map what's actually happening, find where money is bleeding, and show the owner a clear picture of what they're losing and why. AI recommendations are the output of that process, not the entry point.</p>
+  <p>This matters because most SMB owners have no frame of reference for what "AI implementation" means for their business. When you lead with operations and show them real numbers from their own business, the recommendations land. When you lead with tools and features, you sound like a vendor.</p>
+
+  <h3>What Problems It Solves</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📞</div>
+      <div class="card-title">Missed Revenue</div>
+      <div class="card-body">Calls not answered, leads not followed up, estimates not converted — all of it costs money the owner doesn't see because it never makes it into the system.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <div class="card-title">Manual Drag</div>
+      <div class="card-body">Staff time burned on repetitive tasks — scheduling, answering the same questions, chasing updates — that could be handled automatically.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <div class="card-title">Decision Fog</div>
+      <div class="card-body">The owner knows something is broken but doesn't know where to start, what it's actually costing, or which fix will have the most impact.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛠️</div>
+      <div class="card-title">Tool Confusion</div>
+      <div class="card-body">Software subscriptions accumulating, not integrated, not used correctly. New tools piled on top of broken processes instead of fixing the process first.</div>
+    </div>
+  </div>
+
+  <h3>Scope — What's In and Out</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>IN SCOPE</th><th>OUT OF SCOPE</th></tr></thead>
+      <tbody>
+        <tr><td>Intake call (30–45 min)</td><td>Building or configuring any tools</td></tr>
+        <tr><td>Pre-assessment questionnaire review</td><td>Competitive analysis or market research</td></tr>
+        <tr><td>Optional on-site visit (1–2 hrs)</td><td>Technical integrations or API work</td></tr>
+        <tr><td>Workflow discovery and mapping</td><td>CRM data migration or cleanup</td></tr>
+        <tr><td>Revenue leak quantification</td><td>Staff training or change management</td></tr>
+        <tr><td>AI opportunity identification</td><td>Legal, HR, or financial advisory</td></tr>
+        <tr><td>Written assessment report</td><td>Ongoing monitoring or monthly reporting</td></tr>
+        <tr><td>Findings walkthrough call (30–45 min)</td><td>More than one revision cycle</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What a Successful Outcome Looks Like</h3>
+  <div class="callout callout-green">
+    <strong>For the client:</strong> They walk away with a clear picture of what their operation is actually costing them, a ranked list of what to fix first, and enough confidence in the numbers that they can make a real decision — with or without you.
+  </div>
+  <div class="callout callout-dark">
+    <strong>For you:</strong> A delivered report you're proud to put your name on, a client who trusts the analysis, and a natural conversation about implementation that doesn't feel like a sales pitch because it isn't one.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 2 ═══ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Delivery Timeline</h2>
+  </div>
+
+  <p>The 5-business-day clock starts the day of the on-site visit (or intake call if no site visit). All internal milestones below assume no major data gaps from the client.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-day">Pre-Engagement</div>
+      <div class="tl-title">Lead Handoff → Agreement Signed → Questionnaire Sent</div>
+      <div class="tl-items">Send service agreement within 24 hours of verbal commitment. Collect $500 before scheduling anything. Send pre-assessment questionnaire at agreement signing with a 48-hour return deadline. Review questionnaire before the intake call — never cold.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 0 — On-Site (or Day 1 if remote)</div>
+      <div class="tl-title">Intake Call + Optional On-Site Visit</div>
+      <div class="tl-items">30-min intake call covers questionnaire gaps, sets context, and warms up the client contact. On-site visit (1–2 hrs) follows same day or separate day. Capture raw notes, photos of physical flow (if permitted), and direct observations. Do not analyze yet — just capture.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 1 — Internal</div>
+      <div class="tl-title">Data Request + Document Collection + Raw Note Consolidation</div>
+      <div class="tl-items">Send data request within 2 hours of site visit. Organize raw notes into the workflow discovery worksheet. Flag data gaps with due dates. Do not begin analysis until core data is in hand.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 2 — Internal</div>
+      <div class="tl-title">Revenue Leak Audit + Workflow Analysis</div>
+      <div class="tl-items">Run revenue leak audit using client data plus conservative estimates for gaps. Map 3–5 core workflows. Score AI opportunities against the assessment matrix. Identify top 3 quick wins.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 3 — Internal</div>
+      <div class="tl-title">Tool Recommendations + Roadmap + Projections</div>
+      <div class="tl-items">Select and justify 3–5 tool/process recommendations. Build prioritized roadmap by ROI tier. Run conservative recovery projection. Draft the report structure.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 4 — Internal</div>
+      <div class="tl-title">Report Writing + Internal QA</div>
+      <div class="tl-items">Write the full report. Every number must trace back to a source. Every recommendation must have a rationale. Read the entire report aloud before sending — if anything sounds vague or generic, rewrite it. Self-QA against the pre-send checklist.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Day 5 — Client-Facing</div>
+      <div class="tl-title">Report Delivery + Findings Walkthrough</div>
+      <div class="tl-items">Deliver report via email with a 1-paragraph summary of top finding. Schedule findings walkthrough call (30–45 min) for same day or next business day. Walkthrough is structured — not open Q&A. Follow up with post-engagement email and, if appropriate, next-step proposal language.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <strong>Bottleneck watch:</strong> The most common delay is waiting on client data (call logs, CRM export, software list). Set a hard deadline of 24 hours after the visit and send one follow-up if missed. If data doesn't arrive within 48 hours, proceed with conservative estimates and note the gap in the report.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 3 ═══ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Step-by-Step Execution SOP</h2>
+  </div>
+
+  <h3>Stage 1 — Lead Handoff & Pre-Engagement Prep</h3>
+  <p><strong>Objective:</strong> Arrive at the intake call already knowing 70% of the business context. Never walk in cold.</p>
+  <ul class="pl">
+    <li><strong>Inputs needed:</strong> Lead source, any notes from initial contact, business name, vertical, owner name, approximate revenue or team size if known</li>
+    <li><strong>Actions:</strong> Look up the business online. Check Google reviews (read complaints — they often surface the exact pain points the owner is blind to). Note number of employees, service area, average ticket if visible.</li>
+    <li><strong>Send:</strong> Service agreement + payment link within 24 hrs of verbal agreement. Send questionnaire at signing, due back 48 hrs before visit.</li>
+    <li><strong>Decision point:</strong> Is on-site visit warranted? (See Section 5 criteria.) Confirm with client — most owners appreciate the thoroughness.</li>
+    <li><strong>Output:</strong> Pre-read doc with 5–8 bullets on the business before the intake call.</li>
+  </ul>
+
+  <h3>Stage 2 — Intake & Onboarding Call</h3>
+  <p><strong>Objective:</strong> Fill gaps in the questionnaire, establish trust, and get the owner talking about their operation in their own words — not the polished version.</p>
+  <ul class="pl">
+    <li><strong>Duration:</strong> 30–45 minutes. Never let it run past 60.</li>
+    <li><strong>Start with what you know:</strong> "I've already reviewed your questionnaire — I have a few follow-up questions." Signals preparation.</li>
+    <li><strong>Questions to ask:</strong> See Section 4 for full question bank.</li>
+    <li><strong>What to document:</strong> Owner's biggest operational frustration in their own words. The one thing they'd fix if they could. Team dynamics / who owns what. Current software stack (name every tool). Any recent failed technology attempts.</li>
+    <li><strong>What decisions get made:</strong> Confirm on-site scope. Identify primary contact for data requests. Agree on data to be provided.</li>
+    <li><strong>Output:</strong> Intake call notes document. Highlighted pain points ready for the audit.</li>
+  </ul>
+
+  <h3>Stage 3 — Data Request & Document Collection</h3>
+  <p><strong>Objective:</strong> Get actual numbers. Estimates are last resort, not first choice.</p>
+  <p>Send the data request within 2 hours of the intake call or site visit. Be specific — "call log" is not enough. Ask for:</p>
+  <ul class="checklist">
+    <li>Monthly call volume (inbound and missed) — phone system report or voicemail count</li>
+    <li>Lead volume by source (last 60–90 days)</li>
+    <li>Estimate-to-close ratio if known</li>
+    <li>Average job/transaction value</li>
+    <li>Number of repeat questions staff field daily (approximate)</li>
+    <li>Current software subscriptions (name + cost + who uses it)</li>
+    <li>Any CRM or dispatch data relevant to response times</li>
+    <li>Recent customer complaint themes (reviews, emails, verbal)</li>
+  </ul>
+  <p>If the client can't provide a number, note it and use a conservative industry-based estimate. Document the assumption clearly in the report. Don't delay the analysis — move forward with what you have.</p>
+
+  <h3>Stage 4 — Optional On-Site Discovery Visit</h3>
+  <p><strong>Objective:</strong> See the operation as it actually runs, not as management describes it.</p>
+  <p>See Section 5 for full framework. Key output: completed on-site observation worksheet with direct quotes from staff, observed bottlenecks, shadow systems, and physical flow notes.</p>
+
+  <h3>Stage 5 — Workflow Discovery</h3>
+  <p><strong>Objective:</strong> Map the 3–5 most consequential workflows in enough detail to identify failure points.</p>
+  <p>See Section 7 for full method and sample workflow maps. Focus on workflows that touch revenue, client experience, or staff time most directly.</p>
+
+  <h3>Stage 6 — Revenue Leak Audit</h3>
+  <p><strong>Objective:</strong> Quantify what the operational gaps are costing in real dollars.</p>
+  <p>See Section 6 for full methodology and formulas. Every number in the audit gets a source (client-provided, estimated, or industry benchmark). Conservative by default.</p>
+
+  <h3>Stage 7 — AI Opportunity Identification</h3>
+  <p><strong>Objective:</strong> Evaluate where AI or automation could have meaningful impact vs. where it's a distraction.</p>
+  <p>See Section 8 for the scoring matrix. Aim for 3–5 real recommendations, not a wishlist of every tool that exists. Each recommendation must connect directly back to a workflow gap or revenue leak identified in the audit.</p>
+
+  <h3>Stage 8 — Tool Recommendation Process</h3>
+  <p><strong>Objective:</strong> Recommend tools that fit the actual business, not the generic list.</p>
+  <p>See Section 9 for the selection framework. Every tool recommendation must answer: What problem does this solve? What workflow does it plug into? What does implementation actually require? What does success look like in 90 days?</p>
+
+  <h3>Stage 9 — ROI Prioritization</h3>
+  <p><strong>Objective:</strong> Rank recommendations so the client knows exactly where to start.</p>
+  <p>See Section 10 for the prioritization model. Tier into Now / Next 30–60 Days / Later. Each tier item includes rationale for why it ranks where it does.</p>
+
+  <h3>Stage 10 — Projection Methodology</h3>
+  <p><strong>Objective:</strong> Show the client what they can expect to recover, conservatively.</p>
+  <p>See Section 11 for formulas and examples. Never promise specific outcomes. Frame as "based on your numbers, a reasonable conservative estimate is..." Always show assumptions.</p>
+
+  <h3>Stage 11 — Report Assembly</h3>
+  <p><strong>Objective:</strong> Produce a written report that reads like it was written by someone who spent real time in the business.</p>
+  <ul class="pl">
+    <li>Write in sections, not bullets. Numbers first, context second.</li>
+    <li>Every section opens with the most important finding, not background.</li>
+    <li>Every recommendation connects to a specific finding.</li>
+    <li>Use the client's own language where possible — pull quotes from your intake notes.</li>
+    <li>No generic AI jargon. No "leverage AI to transform operations."</li>
+  </ul>
+
+  <h3>Stage 12 — Findings Walkthrough</h3>
+  <p><strong>Objective:</strong> Make sure the client understands and believes the report — and leaves with zero open questions.</p>
+  <p><strong>Structure:</strong> 5-min recap of top findings → 10-min walkthrough of revenue leak numbers → 10-min roadmap discussion → 10-min Q&A → 5-min next steps. Do not read the report aloud. Hit the key numbers and let the client respond.</p>
+  <p><strong>Watch for:</strong> Any moment of confusion or skepticism about a number. Address it directly. Your credibility is in the numbers — be ready to show your work.</p>
+
+  <h3>Stage 13 — Post-Assessment Handoff</h3>
+  <p><strong>Objective:</strong> Close the engagement cleanly and open the door to next steps without pressure.</p>
+  <p>Send a post-engagement email within 24 hours of the walkthrough. Include: report PDF, a 2-sentence summary of the top recommendation, and an optional next-step offer framed around the client's decision — not your sales goal. See sample template in Section 12.</p>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 4 ═══ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Intake & Discovery Guidance</h2>
+  </div>
+
+  <h3>Intake Call Agenda (30–45 min)</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-day">Min 0–5</div>
+      <div class="tl-title">Frame the call</div>
+      <div class="tl-items">"I've already reviewed your questionnaire — today I want to fill in the gaps and hear about the business in your own words. There are no right or wrong answers here. I'm not selling anything on this call — I'm trying to understand what's actually happening."</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Min 5–20</div>
+      <div class="tl-title">Operations deep dive</div>
+      <div class="tl-items">Walk through the daily operation from a lead coming in to a job being closed. Ask about what breaks. Ask about the worst week they've had operationally. Let them talk.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Min 20–30</div>
+      <div class="tl-title">Staff + tech stack</div>
+      <div class="tl-items">Who does what. What tools are used. What's not working. What's never touched. What was bought and abandoned.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Min 30–40</div>
+      <div class="tl-title">Goal + success criteria</div>
+      <div class="tl-items">What would make this assessment valuable to them? What are they hoping to get clarity on? What decision are they trying to make?</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">Min 40–45</div>
+      <div class="tl-title">Logistics</div>
+      <div class="tl-items">Confirm on-site visit date/time. Identify data contact. Explain what you'll need from them and by when.</div>
+    </div>
+  </div>
+
+  <h3>Question Bank by Business Area</h3>
+
+  <div class="q-block">
+    <div class="q-category">Lead Handling & Sales</div>
+    <ul class="q-list">
+      <li>How do new leads come in — phone, website, referral, other? Which is biggest?</li>
+      <li>What happens to a call when no one answers? Does it go to voicemail? Get returned?</li>
+      <li>What percentage of your leads turn into a booked job? Do you track this?</li>
+      <li>How quickly does someone call back a missed lead? Who decides when to do it?</li>
+      <li>When a lead comes in after hours or on a weekend — what happens?</li>
+      <li>Have you ever noticed a competitor getting a job you should have gotten? What happened?</li>
+      <li>Who sends estimates or proposals? How long does that usually take?</li>
+      <li>What's your close rate on estimates? Do you know why people say no?</li>
+      <li>Do you follow up on estimates that don't close? Who does it, and how?</li>
+      <li>Is there a point in the sales process where things tend to fall apart most often?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Operations & Scheduling</div>
+    <ul class="q-list">
+      <li>Walk me through a typical job from booking to completion. Who touches it at each step?</li>
+      <li>What's your biggest scheduling headache right now?</li>
+      <li>How do you handle cancellations and no-shows? What do those cost you on average?</li>
+      <li>Is there a time of day or week when things tend to break down operationally?</li>
+      <li>What's the most common reason a job doesn't go smoothly?</li>
+      <li>Who has to approve things before they happen — scheduling, pricing, refunds, exceptions?</li>
+      <li>What would break first if you added 20% more volume next month?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Customer Service & Experience</div>
+    <ul class="q-list">
+      <li>What are the top 3 questions customers ask repeatedly that your team has to answer?</li>
+      <li>What's the most common customer complaint you deal with?</li>
+      <li>Do customers ever fall through the cracks between booking and job day? How often?</li>
+      <li>How do you handle follow-up after a job is complete? Is there a process, or is it person-dependent?</li>
+      <li>Do you ask for reviews? What's your process? What happens if you forget?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Admin & Finance</div>
+    <ul class="q-list">
+      <li>How much of your team's day is spent on administrative tasks vs. billable or revenue-generating work?</li>
+      <li>Are there reports you wish you had but don't? What would you look at if you could?</li>
+      <li>Are there recurring tasks someone does manually that feel like they should be automatic?</li>
+      <li>What's the most expensive thing that happens because of a data entry error or missed step?</li>
+      <li>Do you have outstanding AR or invoices that go uncollected? How does that happen?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Staff & Knowledge</div>
+    <ul class="q-list">
+      <li>What would happen operationally if your best employee didn't show up for two weeks?</li>
+      <li>Is there anything that only one person knows how to do? What happens when they're out?</li>
+      <li>How does a new employee learn the job? Is there documentation, or is it all verbal?</li>
+      <li>Are there unwritten rules about how things get done that aren't written down anywhere?</li>
+      <li>Which task is most likely to be done differently depending on who's working?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Technology & Tools</div>
+    <ul class="q-list">
+      <li>List every piece of software you pay for. Which ones does the team actually use daily?</li>
+      <li>Have you ever bought a tool you thought would fix something and it didn't? What was it?</li>
+      <li>Is there anything you do in a spreadsheet that you wish your software would just handle?</li>
+      <li>Do your systems talk to each other, or does someone have to manually move data between them?</li>
+      <li>What's the thing you have to do manually that feels most ridiculous to still be doing by hand?</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-category">Hidden System Reveals (ask these toward the end)</div>
+    <ul class="q-list">
+      <li>"If I watched your front desk for one hour, what would I see that would surprise me?"</li>
+      <li>"What's the workaround your team uses that you probably shouldn't admit to?"</li>
+      <li>"What do you track in a text thread or personal notes that should probably be in a system?"</li>
+      <li>"What task does someone do every day that makes no sense anymore but no one's stopped doing?"</li>
+      <li>"If you could wave a wand and fix one thing about how your office runs, what would it be?"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 5 ═══ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>On-Site Visit Framework</h2>
+  </div>
+
+  <h3>When to Do It</h3>
+  <p>An on-site visit is worth doing when: the business has a physical operation (office, shop, front desk), the owner believes their operation "runs fine," or the questionnaire responses are vague or optimistic. It is optional when the operation is fully remote or the intake data is already detailed and credible.</p>
+  <p>Default: recommend on-site for all service businesses with physical locations. Most owners will agree. It signals seriousness and usually surfaces 2–3 findings that wouldn't show up in a questionnaire.</p>
+
+  <h3>Visit Structure (1–2 Hours)</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-day">First 10 min</div>
+      <div class="tl-title">Walk the space</div>
+      <div class="tl-items">Don't ask questions yet. Just observe. Note physical layout — where does the front desk sit relative to the phones? Are there printed checklists or sticky notes visible? Is there a whiteboard with job status? What's on the screens?</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">10–40 min</div>
+      <div class="tl-title">Shadow key roles</div>
+      <div class="tl-items">Ask to sit with the person who handles incoming calls and scheduling. Watch 2–3 interactions if possible. Note how they navigate their software, how they handle information, whether they use workarounds. Do not correct or comment — just observe.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">40–70 min</div>
+      <div class="tl-title">Brief staff conversations</div>
+      <div class="tl-items">5–10 min each with key staff members (with owner permission). Frame as: "I'm just trying to understand how the day works. Tell me about the most frustrating part of your job." Staff often surface problems owners don't know about or don't acknowledge.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day">70–90 min</div>
+      <div class="tl-title">Owner debrief</div>
+      <div class="tl-items">Share 3 observations, not conclusions. "I noticed X — is that typical?" This warms up the owner to findings before the report lands. It also confirms your interpretation is correct before you put it in writing.</div>
+    </div>
+  </div>
+
+  <h3>On-Site Observation Checklist</h3>
+  <ul class="checklist">
+    <li>Count the number of active screens at the front desk — what's on each one?</li>
+    <li>Look for sticky notes, printed checklists, or handwritten logs — these are shadow systems</li>
+    <li>Note whether the phone rings unanswered at any point during your visit</li>
+    <li>Watch how information moves — is it typed, copied, texted, or said aloud?</li>
+    <li>Identify any step where someone has to wait for someone else before acting</li>
+    <li>Note whether there's a visible job board or status system — and whether it's actually current</li>
+    <li>Observe how exceptions (changes, cancellations, complaints) are handled</li>
+    <li>Check whether the CRM or dispatch software is being used correctly or worked around</li>
+    <li>Listen for the phrase "we just do it this way" — always worth a follow-up question</li>
+    <li>Note whether customer confirmations and follow-ups are automated or manual</li>
+    <li>Watch whether staff have to look up the same information repeatedly (pricing, service area, hours)</li>
+  </ul>
+
+  <h3>How to Take Notes Without Making Staff Defensive</h3>
+  <p>Introduce yourself as someone trying to understand the operation, not evaluate the team. "I'm not here to tell you anything is wrong — I'm just trying to see how things actually work so I can make useful recommendations." Keep notes on your phone or a small notebook. Don't open a laptop in front of staff — it changes behavior. Use observational language, not evaluative: "I noticed the callback takes about 20 minutes" not "the response time is slow."</p>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 6 ═══ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Revenue Leak Audit Method</h2>
+  </div>
+
+  <p>The revenue leak audit is the most credible part of the assessment. It turns vague operational problems into dollar amounts. Every category below should use client-provided numbers first; estimated or benchmark numbers second with a clear note.</p>
+
+  <h3>Leak Category 1 — Missed Inbound Calls</h3>
+  <div class="formula">
+    <div class="formula-label">Formula</div>
+    Monthly missed calls × close rate × average job value = Monthly revenue lost to missed calls
+    <div class="result">
+      Example: 40 missed calls × 35% close rate × $2,400 avg job = $33,600/mo potential<br>
+      Conservative (60% discount for intent + competition): $13,440/mo
+    </div>
+  </div>
+
+  <h3>Leak Category 2 — Slow Lead Response (Speed-to-Lead)</h3>
+  <div class="formula">
+    <div class="formula-label">Formula</div>
+    Leads contacted after 5 min × response decay multiplier × close rate × avg job value
+    <div class="result">
+      Example: 60 web leads/mo, 80% contacted after 15 min<br>
+      48 delayed leads × 0.55 conversion loss × 35% close × $2,400 = $22,176/mo<br>
+      Conservative (50% discount): $11,088/mo
+    </div>
+  </div>
+  <p class="tl-items" style="font-size:13px; color:var(--text-muted);">Source basis: Harvard Business Review research shows odds of qualifying a lead decrease 21× after 5 minutes vs. 1 minute. Use this reference conservatively.</p>
+
+  <h3>Leak Category 3 — No-Shows & Last-Minute Cancellations</h3>
+  <div class="formula">
+    <div class="formula-label">Formula</div>
+    Monthly no-shows × (avg job value - any recovery revenue) + technician time lost
+    <div class="result">
+      Example: 8 no-shows/mo × $2,400 = $19,200 potential<br>
+      + 8 hrs technician time × $65/hr fully-loaded = $520<br>
+      Conservative (40% recovery assumption): $11,832/mo
+    </div>
+  </div>
+
+  <h3>Leak Category 4 — Under-Converted Estimates</h3>
+  <div class="formula">
+    <div class="formula-label">Formula</div>
+    (Industry close rate - actual close rate) × monthly estimate volume × avg job value
+    <div class="result">
+      Example: Industry avg 55%, client runs 38%<br>
+      17% gap × 30 estimates/mo × $2,400 = $12,240/mo left on the table<br>
+      Conservative (realistic follow-up improvement): $6,120/mo
+    </div>
+  </div>
+
+  <h3>Leak Category 5 — Admin Time on Repetitive Tasks</h3>
+  <div class="formula">
+    <div class="formula-label">Formula</div>
+    Hours/week on automatable tasks × hourly cost of staff × 4.3 weeks
+    <div class="result">
+      Example: 12 hrs/week on scheduling, confirmations, FAQ calls × $22/hr<br>
+      = $1,137/mo in recoverable staff capacity<br>
+      Or: same 12 hrs used for outbound follow-up × close rate × avg job value<br>
+      12 hrs × 3 calls/hr × 35% close × $2,400 = $30,240/mo opportunity cost
+    </div>
+  </div>
+
+  <h3>Audit Summary Table (Sample)</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Leak Category</th><th>Monthly Estimate</th><th>Confidence</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Missed inbound calls</strong></td><td>$13,440</td><td><span class="tag tag-green">High</span></td><td>Client phone log</td></tr>
+        <tr><td><strong>Slow lead response</strong></td><td>$11,088</td><td><span class="tag tag-amber">Medium</span></td><td>Estimated / industry ref</td></tr>
+        <tr><td><strong>No-shows</strong></td><td>$3,840</td><td><span class="tag tag-green">High</span></td><td>Client data</td></tr>
+        <tr><td><strong>Under-converted estimates</strong></td><td>$6,120</td><td><span class="tag tag-amber">Medium</span></td><td>Industry benchmark</td></tr>
+        <tr><td><strong>Admin time on repetitive tasks</strong></td><td>$2,280</td><td><span class="tag tag-green">High</span></td><td>On-site observation</td></tr>
+        <tr><td><strong>After-hours coverage gaps</strong></td><td>$4,800</td><td><span class="tag tag-amber">Medium</span></td><td>Estimated</td></tr>
+        <tr style="background:rgba(95,133,117,0.06)"><td><strong>Total Monthly Conservative Estimate</strong></td><td><strong>$41,568</strong></td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-amber">
+    <strong>Important note on methodology:</strong> Always label which numbers come from the client vs. estimates. Never present estimates as hard data. The credibility of the audit depends entirely on the distinction between what you measured and what you conservatively modeled.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 7 ═══ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Workflow Discovery Method</h2>
+  </div>
+
+  <p>Document every workflow using the same 8-field structure. This makes it easy to identify failure points consistently and compare across workflows. Focus on 3–5 workflows — not everything, just the ones that touch revenue or staff time most directly.</p>
+
+  <h3>Workflow Documentation Fields</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Field</th><th>What to Capture</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trigger</strong></td><td>What starts this workflow? Phone call, form submission, internal event?</td></tr>
+        <tr><td><strong>Owner</strong></td><td>Who is responsible for this workflow from start to finish?</td></tr>
+        <tr><td><strong>Steps</strong></td><td>Each discrete action, numbered, in sequence</td></tr>
+        <tr><td><strong>Systems Used</strong></td><td>Every tool that touches this workflow, even if it's a text thread</td></tr>
+        <tr><td><strong>Delays</strong></td><td>Where does this workflow stall? Why? How long?</td></tr>
+        <tr><td><strong>Decisions</strong></td><td>Where does someone have to make a judgment call?</td></tr>
+        <tr><td><strong>Handoffs</strong></td><td>Where does responsibility transfer from one person to another?</td></tr>
+        <tr><td><strong>Failure Points</strong></td><td>Where does this break? What's the most common failure mode?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sample Workflow: Inbound Lead to Booked Appointment</h3>
+  <div class="wf-map">
+    <div class="wf-header"><span class="wf-title">Workflow 01 — Inbound Lead → Booked Appointment</span><span class="tag tag-amber">2–3 failure points</span></div>
+    <div class="wf-row"><div class="wf-field">Trigger</div><div class="wf-val">Inbound phone call or web form submission during business hours</div></div>
+    <div class="wf-row"><div class="wf-field">Owner</div><div class="wf-val">Front desk / office admin (no designated backup)</div></div>
+    <div class="wf-row"><div class="wf-field">Steps</div><div class="wf-val">1. Phone rings → 2. Admin answers (or call goes to voicemail) → 3. Caller explains need → 4. Admin checks availability manually in dispatch system → 5. Quotes price range verbally → 6. Books appointment → 7. Manually sends confirmation email (or forgets) → 8. Adds to service board</div></div>
+    <div class="wf-row"><div class="wf-field">Systems Used</div><div class="wf-val">Phone system, ServiceTitan (or equivalent), email, sometimes a paper book</div></div>
+    <div class="wf-row"><div class="wf-field">Delays</div><div class="wf-val">Missed calls → voicemail → callback often same day but sometimes next day. Confirmation step depends on admin remembering.</div></div>
+    <div class="wf-row"><div class="wf-field">Decisions</div><div class="wf-val">Which tech to assign. Whether to offer a specific time or a window. Whether to take a deposit.</div></div>
+    <div class="wf-row"><div class="wf-field">Handoffs</div><div class="wf-val">Admin → dispatch → technician (often verbal or via shared screen)</div></div>
+    <div class="wf-row"><div class="wf-field">Failure Points</div><div class="wf-val">❶ Missed calls after hours / during busy periods — no coverage ❷ Voicemail callbacks inconsistent, no tracking ❸ Confirmation not sent or delayed ❹ Knowledge gap when admin is out — no backup script</div></div>
+  </div>
+
+  <h3>Sample Workflow: Client Onboarding</h3>
+  <div class="wf-map">
+    <div class="wf-header"><span class="wf-title">Workflow 02 — New Client Onboarding (Post-Booking)</span><span class="tag tag-amber">1–2 failure points</span></div>
+    <div class="wf-row"><div class="wf-field">Trigger</div><div class="wf-val">New client booked for first service</div></div>
+    <div class="wf-row"><div class="wf-field">Owner</div><div class="wf-val">Whoever booked the appointment (no standard handoff)</div></div>
+    <div class="wf-row"><div class="wf-field">Steps</div><div class="wf-val">1. Appointment booked → 2. Confirmation sent (or not) → 3. Day-before reminder (manual or automated, inconsistent) → 4. Tech arrives → 5. Completes job → 6. Invoice sent → 7. Follow-up for review / repeat service (rarely happens)</div></div>
+    <div class="wf-row"><div class="wf-field">Systems Used</div><div class="wf-val">Email, phone, CRM, sometimes just memory</div></div>
+    <div class="wf-row"><div class="wf-field">Delays</div><div class="wf-val">No standard follow-up sequence. Review request often doesn't happen unless admin remembers.</div></div>
+    <div class="wf-row"><div class="wf-field">Decisions</div><div class="wf-val">Who sends the follow-up. Whether to offer a maintenance plan. Whether to ask for a referral.</div></div>
+    <div class="wf-row"><div class="wf-field">Handoffs</div><div class="wf-val">Booking → job completion → invoicing → (supposed to be) post-job follow-up</div></div>
+    <div class="wf-row"><div class="wf-field">Failure Points</div><div class="wf-val">❶ No standard post-job follow-up — review requests and upsell opportunities missed ❷ Client experience varies entirely by which admin booked them</div></div>
+  </div>
+
+  <h3>Sample Workflow: Internal Follow-Up / Task Management</h3>
+  <div class="wf-map">
+    <div class="wf-header"><span class="wf-title">Workflow 03 — Estimate Follow-Up</span><span class="tag tag-red">3+ failure points</span></div>
+    <div class="wf-row"><div class="wf-field">Trigger</div><div class="wf-val">Estimate sent but no response received within X days</div></div>
+    <div class="wf-row"><div class="wf-field">Owner</div><div class="wf-val">Unassigned — whoever sent the estimate, if they remember</div></div>
+    <div class="wf-row"><div class="wf-field">Steps</div><div class="wf-val">1. Estimate sent → 2. (No formal tracking) → 3. Admin checks in mentally → 4. May call or email if they remember → 5. If no response, estimate is lost</div></div>
+    <div class="wf-row"><div class="wf-field">Systems Used</div><div class="wf-val">Email, phone, sometimes a spreadsheet — rarely the CRM</div></div>
+    <div class="wf-row"><div class="wf-field">Delays</div><div class="wf-val">Depends entirely on admin memory. No triggers. No automation. No visibility.</div></div>
+    <div class="wf-row"><div class="wf-field">Decisions</div><div class="wf-val">Whether to follow up at all. What to say. How many times.</div></div>
+    <div class="wf-row"><div class="wf-field">Handoffs</div><div class="wf-val">None — this workflow has no defined hand-off</div></div>
+    <div class="wf-row"><div class="wf-field">Failure Points</div><div class="wf-val">❶ No system to track open estimates ❷ No standard follow-up cadence ❸ No visibility into which estimates are aging ❹ Owner has no data on lost estimate value</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 8 ═══ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>AI Opportunity Assessment</h2>
+  </div>
+
+  <p>Not every operational problem is an AI problem. Score each opportunity against these criteria before recommending anything. A good AI opportunity scores ≥25 out of 35. Below 20, consider whether process improvement alone would be more effective.</p>
+
+  <h3>Scoring Criteria (1–5 each)</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Criterion</th><th>Score 1</th><th>Score 3</th><th>Score 5</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Frequency</strong></td><td>Rare / monthly</td><td>Weekly</td><td>Daily / per-call</td></tr>
+        <tr><td><strong>Repetitiveness</strong></td><td>Highly variable</td><td>Structured with exceptions</td><td>Near-identical each time</td></tr>
+        <tr><td><strong>Value of time saved</strong></td><td>Low-value task</td><td>Moderate staff time</td><td>High-cost or bottleneck</td></tr>
+        <tr><td><strong>Error risk without AI</strong></td><td>Errors rare / low cost</td><td>Occasional costly errors</td><td>Frequent or high-cost errors</td></tr>
+        <tr><td><strong>Human judgment required</strong></td><td>Complex, requires judgment</td><td>Some judgment, mostly rule-based</td><td>Fully rule-based</td></tr>
+        <tr><td><strong>Implementation complexity</strong></td><td>Requires custom build</td><td>Moderate config</td><td>Off-the-shelf, plug-in</td></tr>
+        <tr><td><strong>Data availability</strong></td><td>No usable data</td><td>Some data, gaps present</td><td>Clean data, readily accessible</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Opportunity Tiers</h3>
+  <div class="tier tier-now">
+    <div class="tier-header"><span class="tier-header-text">✓ Immediate Win (Score 25–35)</span></div>
+    <div class="tier-body">
+      <div class="tier-item"><div class="tier-item-name">After-hours voice agent</div><div class="tier-item-why">High frequency, fully repetitive, significant revenue leak, available tools are mature and relatively plug-in</div></div>
+      <div class="tier-item"><div class="tier-item-name">Automated appointment confirmations + reminders</div><div class="tier-item-why">Near-identical every time, reduces no-shows, integrates with most CRMs out of the box</div></div>
+      <div class="tier-item"><div class="tier-item-name">FAQ chatbot on website</div><div class="tier-item-why">Answers the same 10 questions repeatedly, frees front desk, captures after-hours leads</div></div>
+    </div>
+  </div>
+  <div class="tier tier-mid">
+    <div class="tier-header"><span class="tier-header-text">~ Medium-Term (Score 20–24)</span></div>
+    <div class="tier-body">
+      <div class="tier-item"><div class="tier-item-name">Estimate follow-up automation</div><div class="tier-item-why">High value but requires CRM integration and a bit of custom sequencing — 4–6 week build</div></div>
+      <div class="tier-item"><div class="tier-item-name">Internal SOP knowledge base</div><div class="tier-item-why">Reduces knowledge bottleneck but requires content creation from the client before it can work</div></div>
+    </div>
+  </div>
+  <div class="tier tier-later">
+    <div class="tier-header"><span class="tier-header-text">✗ Not Recommended (Score &lt;20 or red flags)</span></div>
+    <div class="tier-body">
+      <div class="tier-item"><div class="tier-item-name">AI pricing engine</div><div class="tier-item-why">Requires structured data that doesn't exist. Process fix first, then revisit.</div></div>
+      <div class="tier-item"><div class="tier-item-name">AI-generated personalized proposals</div><div class="tier-item-why">Too much human judgment required in current state. Owner needs a template first.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 9 ═══ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Tool Recommendation Logic</h2>
+  </div>
+
+  <p>The goal is not to show the client every AI tool that exists. The goal is to recommend the smallest number of tools that solve the largest problems — and to explain exactly how each one connects to a specific operational failure identified in the assessment.</p>
+
+  <h3>Selection Framework</h3>
+  <p>For each recommendation, answer all four questions before including it:</p>
+  <ol class="pl">
+    <li><strong>What specific workflow failure does this address?</strong> (Must trace to the workflow discovery)</li>
+    <li><strong>What does implementation actually require?</strong> (Time, cost, technical lift, staff training)</li>
+    <li><strong>What does success look like in 90 days?</strong> (Measurable, not vague)</li>
+    <li><strong>What's the realistic risk?</strong> (Staff resistance, data quality, integration dependency)</li>
+  </ol>
+
+  <div class="callout callout-green">
+    <strong>When to recommend no new tool:</strong> If the workflow failure is a process problem (no defined owner, no written SOP, no accountability) — fix the process first. A tool built on a broken process produces automated garbage. Saying "before we add software, fix this process" is one of the most credible things you can do in a $500 assessment.
+  </div>
+
+  <h3>Tool Category Guide</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Category</th><th>What It Solves</th><th>Good Fit For</th><th>Watch Out For</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Voice / Phone Agent</strong><br><span style="font-size:11px;color:var(--text-muted)">Vapi, Bland, Synthflow</span></td>
+          <td>After-hours coverage, overflow handling, FAQ calls</td>
+          <td>High call volume, after-hours lead loss, small front desk</td>
+          <td>Complex pricing conversations, compliance requirements, emotional situations</td>
+        </tr>
+        <tr>
+          <td><strong>Website Chatbot</strong><br><span style="font-size:11px;color:var(--text-muted)">Voiceflow, Tidio, Intercom</span></td>
+          <td>Lead capture, FAQ deflection, after-hours contact</td>
+          <td>Businesses with web traffic but low live chat coverage</td>
+          <td>Needs ongoing training; bad answers worse than no chatbot</td>
+        </tr>
+        <tr>
+          <td><strong>CRM Automation</strong><br><span style="font-size:11px;color:var(--text-muted)">ServiceTitan, HubSpot, GoHighLevel</span></td>
+          <td>Estimate follow-up, reminders, review requests, pipeline tracking</td>
+          <td>Businesses with clean lead data who just don't follow up</td>
+          <td>Requires clean CRM data first; garbage in, garbage out</td>
+        </tr>
+        <tr>
+          <td><strong>Scheduling Automation</strong><br><span style="font-size:11px;color:var(--text-muted)">Calendly, Acuity, native CRM</span></td>
+          <td>Reduces manual booking, eliminates phone tag for appointment setting</td>
+          <td>Service businesses where customers can self-book a window</td>
+          <td>Does not work if scheduling requires human judgment on every job</td>
+        </tr>
+        <tr>
+          <td><strong>Internal Knowledge Assistant</strong><br><span style="font-size:11px;color:var(--text-muted)">Notion AI, ChatGPT, custom GPT</span></td>
+          <td>Reduces staff dependence on one person's knowledge, speeds onboarding</td>
+          <td>Businesses with knowledge bottlenecks or high turnover</td>
+          <td>Requires the owner to document things first — time investment</td>
+        </tr>
+        <tr>
+          <td><strong>Inbox / Email Automation</strong><br><span style="font-size:11px;color:var(--text-muted)">Zapier, Make, native CRM</span></td>
+          <td>Automates follow-up sequences, intake responses, document requests</td>
+          <td>High email volume, inconsistent follow-up, manual data entry</td>
+          <td>Needs accurate tagging/segmentation in the CRM to trigger correctly</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 10 ═══ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Prioritized Roadmap (Ranked by ROI)</h2>
+  </div>
+
+  <h3>Prioritization Scoring Model</h3>
+  <p>Rank each recommendation by combining two scores: <strong>Impact</strong> (potential revenue recovered or cost saved, 1–5) and <strong>Effort</strong> (implementation complexity, 1–5, where 5 = hardest). Sort by highest Impact-to-Effort ratio. When tied, prefer faster time-to-value.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Recommendation</th><th>Impact (1–5)</th><th>Effort (1–5)</th><th>Ratio</th><th>Tier</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AI voice agent — after-hours coverage</strong></td><td>5</td><td>2</td><td>2.5</td><td><span class="tag tag-green">Now</span></td></tr>
+        <tr><td><strong>Automated appointment confirmations + reminders</strong></td><td>4</td><td>1</td><td>4.0</td><td><span class="tag tag-green">Now</span></td></tr>
+        <tr><td><strong>Website FAQ chatbot</strong></td><td>3</td><td>2</td><td>1.5</td><td><span class="tag tag-green">Now</span></td></tr>
+        <tr><td><strong>Estimate follow-up automation</strong></td><td>4</td><td>3</td><td>1.3</td><td><span class="tag tag-amber">30–60 Days</span></td></tr>
+        <tr><td><strong>Post-job review request sequence</strong></td><td>3</td><td>1</td><td>3.0</td><td><span class="tag tag-amber">30–60 Days</span></td></tr>
+        <tr><td><strong>Internal knowledge base</strong></td><td>2</td><td>3</td><td>0.67</td><td><span class="tag tag-dark">Later</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sample Roadmap Rationale</h3>
+  <div class="callout callout-dark">
+    <strong>Now — Voice Agent:</strong> After-hours call coverage is your single largest identified revenue leak at an estimated $13,440/mo. The technology is mature, setup is measured in days not months, and it requires zero change to your current staff workflow during business hours. This is the highest-confidence recommendation in this report.
+  </div>
+  <div class="callout callout-green">
+    <strong>Now — Confirmations & Reminders:</strong> Your no-show rate is eliminating approximately $3,840/month in booked revenue. Automated day-before and day-of reminders via SMS typically reduce no-shows by 30–50% in service businesses. This likely already exists in your CRM — it just needs to be turned on and configured.
+  </div>
+  <div class="callout callout-amber">
+    <strong>30–60 Days — Estimate Follow-Up:</strong> 17% below industry close rate on estimates represents $6,120/mo in recoverable revenue. A structured 3-touch automated follow-up sequence requires CRM cleanup first — that's the prerequisite, not the tool.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 11 ═══ -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2>Conservative Recovery Projection</h2>
+  </div>
+
+  <p>The projection shows the client what they can realistically recover if the top recommendations are implemented. It is not a promise. It is a structured estimate with visible assumptions. Conservative always. Never show the aggressive number without showing the conservative number first.</p>
+
+  <h3>Projection Methodology</h3>
+  <ol class="pl">
+    <li>Start with the identified revenue leak total from the audit</li>
+    <li>Apply a realistic recovery rate for each category (typically 40–65% — not 100%)</li>
+    <li>Discount for implementation timeline (phased recovery, not Day 1)</li>
+    <li>Subtract estimated implementation cost</li>
+    <li>Show net recovery at 3 months, 6 months, and 12 months</li>
+  </ol>
+
+  <div class="formula">
+    <div class="formula-label">Sample Projection — Comfort First HVAC</div>
+    Total identified monthly leak: $41,568<br>
+    Conservative recovery rate (50% of identified leak): $20,784/mo<br>
+    Phased implementation (50% realized by Month 2, full by Month 3): ~$10,392 Month 1<br>
+    Implementation investment (Engagement 02, est.): $3,200<br>
+    <div class="result">
+      Year 1 Net Recovery (conservative): ~$224,000<br>
+      Payback period on implementation: &lt;3 weeks<br>
+      ROI at 12 months: ~6,900%
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <strong>Projection caveats — always include these:</strong> These projections assume consistent implementation and staff adoption. Actual results will vary. The conservative estimates reflect 50% of identified opportunity, not 100%. Results are not guaranteed and depend on factors outside this assessment including market conditions, staff execution, and implementation quality.
+  </div>
+
+  <h3>Best Case vs. Conservative (Always Show Both)</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Scenario</th><th>Monthly Recovery</th><th>Year 1 Total</th><th>Assumptions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Conservative</strong> <span class="tag tag-green">Use this</span></td><td>$20,784</td><td>~$224,000</td><td>50% of identified leak recovered, phased over 3 months</td></tr>
+        <tr><td><strong>Moderate</strong></td><td>$28,000</td><td>~$302,000</td><td>67% recovery rate, full implementation within 6 weeks</td></tr>
+        <tr><td><strong>Best Case</strong> <span class="tag tag-dark">Reference only</span></td><td>$41,568</td><td>~$449,000</td><td>100% of identified leaks closed — not realistic in Year 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 12 ═══ -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <h2>Final Report Structure</h2>
+  </div>
+
+  <p>The report is the deliverable. It should feel like it was written by someone who actually spent time in the business — because it was. Every section should lead with the most important finding, not background context.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Section</th><th>Content</th><th>Length</th><th>Tone</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Executive Summary</strong></td>
+          <td>Top 3 findings, total identified revenue leak, top recommendation, next step</td>
+          <td>Half page</td>
+          <td>Direct. Numbers front and center. No hedging.</td>
+        </tr>
+        <tr>
+          <td><strong>Business Context</strong></td>
+          <td>Business overview, team structure, current software, volume/scale</td>
+          <td>Quarter page</td>
+          <td>Factual. Shows you did your homework.</td>
+        </tr>
+        <tr>
+          <td><strong>Revenue Leak Findings</strong></td>
+          <td>Each leak category with numbers, source, and conservative estimate</td>
+          <td>1–1.5 pages</td>
+          <td>Specific. Auditor-style. Distinguish client data from estimates.</td>
+        </tr>
+        <tr>
+          <td><strong>Workflow Findings</strong></td>
+          <td>3–5 mapped workflows, failure points highlighted, bottlenecks quantified</td>
+          <td>1–2 pages</td>
+          <td>Observational. Descriptive, not accusatory.</td>
+        </tr>
+        <tr>
+          <td><strong>AI Opportunities</strong></td>
+          <td>3–5 scored opportunities with rationale for each score</td>
+          <td>1 page</td>
+          <td>Matter-of-fact. No hype. Each must connect to a finding.</td>
+        </tr>
+        <tr>
+          <td><strong>Recommended Tools & Use Cases</strong></td>
+          <td>Tool recommendation per opportunity with implementation overview</td>
+          <td>1–1.5 pages</td>
+          <td>Practical. Category-specific. No brand evangelism.</td>
+        </tr>
+        <tr>
+          <td><strong>Prioritized Roadmap</strong></td>
+          <td>Tiered roadmap with rationale for each tier placement</td>
+          <td>Half page + table</td>
+          <td>Decisive. Clear. No "it depends" without specifics.</td>
+        </tr>
+        <tr>
+          <td><strong>Recovery Projection</strong></td>
+          <td>Conservative projection with visible assumptions and caveats</td>
+          <td>Half page</td>
+          <td>Credible. Show the math. Never oversell.</td>
+        </tr>
+        <tr>
+          <td><strong>Next Steps</strong></td>
+          <td>Clear action items, who does what, optional engagement offer</td>
+          <td>Quarter page</td>
+          <td>Clean close. Helpful, not pushy.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sample Post-Engagement Email</h3>
+  <div class="callout callout-dark">
+    <strong>Subject: Your AI Readiness Assessment — Delivered</strong><br><br>
+    Hi [Name],<br><br>
+    Your assessment report is attached. The short version: we identified approximately $41,500/month in recoverable revenue, the majority from after-hours call coverage and estimate follow-up gaps. The single highest-confidence recommendation is an AI voice agent — it addresses your largest identified leak and can be live in under two weeks.<br><br>
+    We're scheduled to walk through the findings on [date/time]. Come with questions — especially if any numbers need context.<br><br>
+    If you want to move into implementation after our call, I'll have a scoped proposal ready. No pressure either way — the report is yours regardless.<br><br>
+    Bailey<br>
+    Quiet Dissent<br>
+    (615) 673-4210 · hello@quietdissent.com
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 13 ═══ -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <span class="section-num">13</span>
+    <h2>Service Positioning Guidance</h2>
+  </div>
+
+  <h3>Why $500 Feels Like a Bargain (When Done Right)</h3>
+  <p>The $500 price point works because of contrast: if the report shows $40,000/month in identified leaks, $500 isn't a cost — it's the cheapest decision the owner made all year. The positioning must establish this frame before the prospect has to do the math themselves.</p>
+
+  <h3>How to Position It</h3>
+  <ul class="pl">
+    <li><strong>Lead with operations, not AI.</strong> "Before recommending any tool, we need to understand what's actually happening in your operation." This signals depth over trendiness.</li>
+    <li><strong>Emphasize the standalone value.</strong> "This report is yours. You can act on it with us or independently." This removes the fear that it's a sales pitch dressed up as a deliverable.</li>
+    <li><strong>Use specificity as the differentiator.</strong> "We're going to put real numbers on what these gaps are costing you." Not "we'll assess your AI readiness." Owners respond to numbers, not maturity models.</li>
+    <li><strong>The on-site visit is a trust signal.</strong> Most consultants don't show up. The fact that you come to them, watch their operation, and talk to their staff signals that you're taking it seriously.</li>
+  </ul>
+
+  <h3>Balancing Standalone Value vs. Implementation Lead-In</h3>
+  <p>The report should be genuinely useful standalone. If the only way the findings make sense is if you also do the implementation, you've written a sales pitch, not an assessment. The test: could the owner take this report to a different implementation partner and get value from it? If yes, you've done it right.</p>
+  <p>The natural lead-in happens because the report reveals problems the owner didn't know they had at scale, and because the implementation proposal is simply the next logical step — not a separate sales conversation.</p>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 14 ═══ -->
+<section class="section" id="s14">
+  <div class="section-header">
+    <span class="section-num">14</span>
+    <h2>Risks & Failure Modes</h2>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Failure Mode</th><th>What It Looks Like</th><th>Prevention</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Client gives poor data</strong></td>
+          <td>Questionnaire is vague, call logs unavailable, "I don't really track that"</td>
+          <td>Proceed with conservative estimates; document gaps explicitly. Don't delay the engagement — note the gap and move forward. A report with honest estimates is still valuable.</td>
+        </tr>
+        <tr>
+          <td><strong>No clear owner identified</strong></td>
+          <td>Multiple people think they own the process; no one's accountable for the handoff</td>
+          <td>Name a single point of contact during intake. If they can't name one, that's a finding to put in the report.</td>
+        </tr>
+        <tr>
+          <td><strong>Jumping to tools too early</strong></td>
+          <td>Recommendations come before the workflow analysis is complete</td>
+          <td>Enforce the sequence: discover → analyze → recommend. Tools don't appear until Section 9 of your process, not Section 2.</td>
+        </tr>
+        <tr>
+          <td><strong>Recommendations too broad</strong></td>
+          <td>"Consider AI for customer service" with no specifics</td>
+          <td>Every recommendation names a specific tool, a specific workflow it addresses, and a specific metric it improves. If you can't name all three, don't include it.</td>
+        </tr>
+        <tr>
+          <td><strong>No quantified business case</strong></td>
+          <td>Report describes problems without putting dollar amounts on them</td>
+          <td>Run the revenue leak audit before writing a single recommendation. If you can't quantify a leak, describe why and move on — but never skip the audit.</td>
+        </tr>
+        <tr>
+          <td><strong>Walkthrough leaves confusion</strong></td>
+          <td>Client can't remember the key findings after the call; no clear next step</td>
+          <td>The walkthrough has a written agenda. End every call with: "Here are the three things I want you to remember from today's call: [1], [2], [3]." Send notes within 2 hours.</td>
+        </tr>
+        <tr>
+          <td><strong>Report sounds generic</strong></td>
+          <td>Could have been written for any business in the same industry</td>
+          <td>Use the client's actual numbers, their staff's names, their software, their language. If you could swap out the company name and it would still read the same, rewrite it.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 15 ═══ -->
+<section class="section" id="s15">
+  <div class="section-header">
+    <span class="section-num">15</span>
+    <h2>Delivery Standards</h2>
+  </div>
+
+  <p>A report that meets these standards will feel worth $500 before the client reads page two. A report that doesn't will feel overpriced even if the information is technically correct.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Standard</th><th>What "Excellent" Looks Like</th><th>Red Flag</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Specificity</strong></td><td>Every number has a source. Every recommendation has a workflow. Every workflow has a failure point.</td><td>"This business could benefit from AI in several areas."</td></tr>
+        <tr><td><strong>Credibility</strong></td><td>Conservative by default. Assumptions visible. Client data distinguished from estimates.</td><td>Projections that feel like marketing copy, not analysis.</td></tr>
+        <tr><td><strong>Use of numbers</strong></td><td>Dollar amounts appear within the first paragraph of the executive summary.</td><td>Numbers buried or only in appendices.</td></tr>
+        <tr><td><strong>Practicality</strong></td><td>The client can act on recommendation #1 without hiring anyone or building anything new.</td><td>First recommendation requires custom development or organizational restructuring.</td></tr>
+        <tr><td><strong>Readability</strong></td><td>A non-technical business owner can read it without a glossary. Short paragraphs. Scannable headers.</td><td>Jargon without definition. Dense blocks of text.</td></tr>
+        <tr><td><strong>Client confidence</strong></td><td>The client feels like you were in their business, not reading about businesses like theirs.</td><td>Any sentence that could apply to a business you've never visited.</td></tr>
+        <tr><td><strong>Ease of implementation</strong></td><td>Roadmap items include time estimates, prerequisites, and a success definition.</td><td>"Implement a voice AI solution" with no further detail.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════ SECTION 16 — ONE-PAGE SOP ═══ -->
+<section class="section" id="s16">
+  <div class="section-header">
+    <span class="section-num">—</span>
+    <h2>One-Page SOP</h2>
+  </div>
+
+  <div class="sop-box">
+    <div class="sop-title">Engagement 01 — Condensed SOP</div>
+    <div class="sop-sub">Quiet Dissent · AI Readiness Assessment · $500</div>
+    <div class="sop-steps">
+      <div class="sop-step"><div class="sop-step-num">01</div><div class="sop-step-content"><div class="sop-step-name">Lead confirmed → Send agreement + payment link within 24 hrs</div><div class="sop-step-when">Pre-engagement · Before anything else moves</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">02</div><div class="sop-step-content"><div class="sop-step-name">Payment received → Send questionnaire (48-hr return deadline)</div><div class="sop-step-when">Pre-engagement · Same day as agreement signing</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">03</div><div class="sop-step-content"><div class="sop-step-name">Research the business before intake call. Never arrive cold.</div><div class="sop-step-when">Pre-engagement · Within 24 hrs of questionnaire receipt</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">04</div><div class="sop-step-content"><div class="sop-step-name">Intake call (30–45 min) → Fill gaps, confirm on-site, get data contact</div><div class="sop-step-when">Day 0 · Client-facing</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">05</div><div class="sop-step-content"><div class="sop-step-name">On-site visit (1–2 hrs) → Observe, shadow, take raw notes</div><div class="sop-step-when">Day 0 · Client-facing</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">06</div><div class="sop-step-content"><div class="sop-step-name">Send data request within 2 hrs of site visit. Set 24-hr deadline.</div><div class="sop-step-when">Day 1 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">07</div><div class="sop-step-content"><div class="sop-step-name">Revenue leak audit → Use client data; estimate conservatively where gaps exist</div><div class="sop-step-when">Day 2 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">08</div><div class="sop-step-content"><div class="sop-step-name">Workflow mapping (3–5 workflows) → Document 8 fields per workflow</div><div class="sop-step-when">Day 2 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">09</div><div class="sop-step-content"><div class="sop-step-name">AI opportunity scoring → Must trace to a workflow failure and a revenue leak</div><div class="sop-step-when">Day 3 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">10</div><div class="sop-step-content"><div class="sop-step-name">Tool recommendations (3–5 max) + prioritized roadmap + conservative projection</div><div class="sop-step-when">Day 3 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">11</div><div class="sop-step-content"><div class="sop-step-name">Write report → Numbers first. Client's language. No generic AI fluff.</div><div class="sop-step-when">Day 4 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">12</div><div class="sop-step-content"><div class="sop-step-name">QA against pre-send checklist. Read it aloud. Fix anything vague.</div><div class="sop-step-when">Day 4 · Internal</div></div></div>
+      <div class="sop-step"><div class="sop-step-num">13</div><div class="sop-step-content"><div class="sop-step-name">Deliver report → Findings walkthrough call → Post-engagement email</div><div class="sop-step-when">Day 5 · Client-facing</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 17 — PRE-SEND CHECKLIST ═══ -->
+<section class="section" id="s17">
+  <div class="section-header">
+    <span class="section-num">—</span>
+    <h2>Pre-Send Checklist</h2>
+  </div>
+
+  <p>Run this before sending the final report. A "no" on any item means the report isn't ready.</p>
+
+  <h4>Numbers & Data</h4>
+  <ul class="checklist">
+    <li>Every number in the revenue leak audit has a source labeled (client-provided, estimated, or industry benchmark)</li>
+    <li>Conservative estimate is the lead projection — not best case</li>
+    <li>Projection shows visible assumptions and includes a caveat paragraph</li>
+    <li>AI opportunity scores trace to specific workflow failures</li>
+    <li>No number appears without context (i.e., "40 missed calls" → "40 missed calls per month, per client phone log")</li>
+  </ul>
+
+  <h4>Recommendations</h4>
+  <ul class="checklist">
+    <li>Every tool recommendation names: the tool, the workflow it addresses, the failure point it fixes, and the metric it improves</li>
+    <li>No recommendation exists without a corresponding workflow finding</li>
+    <li>Roadmap is tiered — Now / 30–60 Days / Later — with rationale for each placement</li>
+    <li>At least one "fix the process first" note exists if applicable</li>
+    <li>"No new tool" is recommended where a process fix alone is appropriate</li>
+  </ul>
+
+  <h4>Writing Quality</h4>
+  <ul class="checklist">
+    <li>Executive summary contains dollar amounts in the first paragraph</li>
+    <li>Client's business name, owner's name, and staff names appear (where appropriate)</li>
+    <li>No generic AI jargon ("leverage AI to transform," "cutting-edge solutions," "AI-powered workflows")</li>
+    <li>You read the report aloud and nothing sounded like it could have been written for any business</li>
+    <li>Every section opens with the most important finding, not background</li>
+  </ul>
+
+  <h4>Logistics</h4>
+  <ul class="checklist">
+    <li>Findings walkthrough call is scheduled before the report is sent</li>
+    <li>Report is delivered as PDF (not editable)</li>
+    <li>Post-engagement email is drafted and ready to send within 24 hrs of walkthrough</li>
+    <li>If implementation is appropriate, a next-step proposal or scope conversation is ready</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 18 — CLIENT-FACING PROCESS ═══ -->
+<section class="section" id="s18">
+  <div class="section-header">
+    <span class="section-num">—</span>
+    <h2>Client-Facing Process Overview</h2>
+  </div>
+
+  <p>This is the language you use when explaining the engagement to a prospective client — in person, on a call, or on the website. Plain, specific, and free of consulting jargon.</p>
+
+  <div class="callout callout-dark">
+    <strong>What the AI Readiness Assessment actually is:</strong><br><br>
+    Most AI consultants start with tools. We start with your operation.<br><br>
+    Before recommending anything, we need to understand how your business actually runs — not how you think it runs, but what's happening on the ground. We look at where leads come in and where they disappear. We look at what your team does manually that shouldn't be manual. We look at what you're paying for that isn't working.<br><br>
+    Then we put numbers on it.<br><br>
+    The deliverable is a written report — specific to your business, not a template — that shows you exactly what the gaps are costing you and what you could realistically recover. It includes a prioritized roadmap ranked by return on investment, tool recommendations that fit your actual operation, and conservative projections built on your numbers.<br><br>
+    <strong>Here's how it works:</strong><br><br>
+    1. You complete a short questionnaire before we meet — 15 minutes, no fluff.<br>
+    2. We get on a call to fill in the gaps and hear about the operation in your own words.<br>
+    3. For most service businesses, we come on-site for 1–2 hours to see how things actually run.<br>
+    4. Within 5 business days, you receive the written report.<br>
+    5. We walk through the findings together — 30–45 minutes — until there are no open questions.<br><br>
+    The report is yours. You can act on it with us or independently. There's no obligation to continue — and we'd rather give you something genuinely useful than hold back to protect a sales pitch.<br><br>
+    <strong>Investment: $500, paid before we begin.</strong>
+  </div>
+</section>
+
+</div><!-- end content-body -->
+</div><!-- end main -->
+
+<script>
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = '#' + entry.target.id;
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.nav-link[href="' + id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
